@@ -127,6 +127,13 @@ explicit `float16`. Pass `--device cuda --dtype float16` to match that
 precision and check `model.dtype` in `run.json`. The default `auto` can
 choose a different dtype, even on the same GPU.
 
+**Package parity check:** On Glados, package commit `60d3042` matched **480/480
+archived predictions** using Qwen3-1.7B-Base in float16 on an RTX 2080 Ti.
+All 120 documents matched in each of four settings: greedy total NLL,
+beam width 4 with total NLL, beam width 4 with total PMI, and known-first
+exhaustive total NLL. This is agreement with the archived predictions, not
+with the human reference orders.
+
 ## Python API
 
 For Python, load the model once and reuse it:
