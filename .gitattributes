@@ -1,0 +1,5 @@
+# Normalize line endings to LF for everything Git treats as text, and force
+# LF on checkout regardless of platform. Without this, resaving a tracked
+# file on Windows can silently convert it to CRLF, making git status show
+# every line as "modified" even though the content hasn't actually changed.
+* text=auto eol=lf

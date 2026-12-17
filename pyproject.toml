@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentence-ordering"
+version = "0.1.0"
+description = "Likelihood-based sentence ordering with Qwen3-1.7B-Base"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{name = "Ana Iulia Livia Tunea"}]
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["packaging>=23", "torch>=2.0", "transformers>=4.51,<6"]
+
+[project.scripts]
+coherence-order = "coherence_ordering.cli:main"
+
+[project.urls]
+Repository = "https://github.com/TuneaIulia/sentence-ordering"
+Experiments = "https://github.com/TuneaIulia/coherence-experiments"
+
+[tool.setuptools.packages.find]
+where = ["src"]
